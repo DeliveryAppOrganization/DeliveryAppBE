@@ -172,3 +172,4 @@ C:\Users\janik\Documents\Studia\Semestr_9\Tworzenie_aplikacji_mobilnych_dla_syst
 C:\Users\janik\Documents\Studia\Semestr_9\Tworzenie_aplikacji_mobilnych_dla_systemów_ERP\Laboratorium\DeliveryAppBE\Delivery.WebAPI\obj\Debug\net8.0\Delivery.WebAPI.genruntimeconfig.cache
 C:\Users\janik\Documents\Studia\Semestr_9\Tworzenie_aplikacji_mobilnych_dla_systemów_ERP\Laboratorium\DeliveryAppBE\Delivery.WebAPI\obj\Debug\net8.0\ref\Delivery.WebAPI.dll
 C:\Users\janik\Documents\Studia\Semestr_9\Tworzenie_aplikacji_mobilnych_dla_systemów_ERP\Laboratorium\DeliveryAppBE\Delivery.WebAPI\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\janik\Documents\Studia\Semestr_9\Tworzenie_aplikacji_mobilnych_dla_systemów_ERP\Laboratorium\DeliveryAppBE\Delivery.WebAPI\obj\Debug\net8.0\Delivery.WebAPI.MvcApplicationPartsAssemblyInfo.cs

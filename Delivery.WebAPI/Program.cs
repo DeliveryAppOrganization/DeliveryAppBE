@@ -124,13 +124,19 @@ public class Program
                        .AllowAnyHeader()
                        .AllowCredentials();  // Zezwala na dane uwierzytelniaj¹ce (ciasteczka, tokeny)
             });
+            opt.AddPolicy("AllowAll", builder =>
+            {
+                builder.AllowAnyOrigin()
+                    .AllowAnyMethod()
+                    .AllowAnyHeader();
+            });
         });
 
 
         var app = builder.Build();
 
         // U¿ywanie nowej polityki CORS
-        app.UseCors("AllowSpecificOrigin");
+        app.UseCors("AllowAll");
 
         // Seed Data configuration
         using (var scope = app.Services.CreateScope())
@@ -146,7 +152,7 @@ public class Program
             app.UseSwaggerUI();
         }
 
-        app.UseHttpsRedirection();
+        //app.UseHttpsRedirection();
 
         app.UseAuthentication();
         app.UseAuthorization();

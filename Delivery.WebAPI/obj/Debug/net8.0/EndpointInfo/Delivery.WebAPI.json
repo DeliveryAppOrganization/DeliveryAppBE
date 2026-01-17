@@ -5,7 +5,7 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/auth/register": {
+    "/api/register": {
       "post": {
         "tags": [
           "Auth"
@@ -55,33 +55,26 @@
         }
       }
     },
-    "/api/auth/login": {
+    "/api/login": {
       "post": {
         "tags": [
           "Auth"
         ],
         "requestBody": {
           "content": {
-            "multipart/form-data": {
+            "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "Email": {
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "Password": {
-                    "type": "string"
-                  }
-                }
-              },
-              "encoding": {
-                "Email": {
-                  "style": "form"
-                },
-                "Password": {
-                  "style": "form"
-                }
+                "$ref": "#/components/schemas/LoginModel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginModel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginModel"
               }
             }
           }
@@ -93,7 +86,7 @@
         }
       }
     },
-    "/api/order": {
+    "/api/orders": {
       "get": {
         "tags": [
           "Order"
@@ -105,7 +98,7 @@
         }
       }
     },
-    "/confirm": {
+    "/api/confirm": {
       "post": {
         "tags": [
           "Order"
@@ -140,6 +133,23 @@
     }
   },
   "components": {
+    "schemas": {
+      "LoginModel": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
     "securitySchemes": {
       "Bearer": {
         "type": "http",

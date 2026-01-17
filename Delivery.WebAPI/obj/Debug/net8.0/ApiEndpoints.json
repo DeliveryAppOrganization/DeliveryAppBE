@@ -1,19 +1,14 @@
 [
   {
-    "ContainingType": "Delivery.WebAPI.Controllers.AuthController",
-    "Method": "Login",
-    "RelativePath": "api/auth/login",
+    "ContainingType": "Delivery.WebAPI.Controllers.OrderController",
+    "Method": "ConfirmOrder",
+    "RelativePath": "api/confirm",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "Email",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "Password",
+        "Name": "number",
         "Type": "System.String",
         "IsRequired": false
       }
@@ -22,8 +17,34 @@
   },
   {
     "ContainingType": "Delivery.WebAPI.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "Delivery.Model.DTO.Auth.LoginModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Delivery.WebAPI.Controllers.OrderController",
+    "Method": "GetAll",
+    "RelativePath": "api/orders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Delivery.WebAPI.Controllers.AuthController",
     "Method": "Register",
-    "RelativePath": "api/auth/register",
+    "RelativePath": "api/register",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -52,16 +73,6 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Delivery.WebAPI.Controllers.OrderController",
-    "Method": "GetAll",
-    "RelativePath": "api/order",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
     "ContainingType": "Delivery.WebAPI.Controllers.UserController",
     "Method": "GetUserData",
     "RelativePath": "api/user",
@@ -69,22 +80,6 @@
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Delivery.WebAPI.Controllers.OrderController",
-    "Method": "ConfirmOrder",
-    "RelativePath": "confirm",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "number",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
     "ReturnTypes": []
   }
 ]

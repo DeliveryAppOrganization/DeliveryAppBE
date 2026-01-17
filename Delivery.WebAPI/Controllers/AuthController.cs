@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Delivery.WebAPI.Controllers
 {
     [ApiController]
-    [Route("api/auth")]
+    [Route("api/")]
     public class AuthController : Controller
     {
         private readonly IAuthService _userService;
@@ -33,7 +33,7 @@ namespace Delivery.WebAPI.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromForm] LoginModel model)
+        public async Task<IActionResult> Login([FromBody] LoginModel model)
         {
             try
             {

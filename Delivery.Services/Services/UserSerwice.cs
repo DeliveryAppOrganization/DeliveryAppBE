@@ -21,7 +21,7 @@ namespace Delivery.Services.Services
             if (user == null)
                 throw new UnauthorizedAccessException("The authenticated user could not be found.");
 
-            var userDTO = _mapper.Map<UserDTO>(user);
+            UserDTO userDTO = _mapper.Map<UserDTO>(user);
 
             return userDTO;
         }

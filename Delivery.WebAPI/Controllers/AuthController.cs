@@ -8,27 +8,32 @@ namespace Delivery.WebAPI.Controllers
     [Route("api/")]
     public class AuthController : Controller
     {
-        private readonly IAuthService _userService;
+        private readonly IAuthService _authService;
 
-        public AuthController(IAuthService userService)
+        public AuthController(IAuthService authService)
         {
-            _userService = userService;
+            _authService = authService;
         }
 
         [HttpPost("register")]
-        public async Task<IActionResult> Register([FromForm] RegistrationModel model)
+        public async Task<IActionResult> Register([FromBody] RegistrationModel model)
         {
             try
             {
-                var result = await _userService.RegisterUserAsync(model);
-
-                if (result.Succeeded)
-                    return Created();
-                return Conflict(new { message = result.Errors });
+                var token = await _authService.RegisterUserAsync(model);
+                return Ok(token);
             }
-            catch
+            catch (ArgumentException ex)
             {
-                return StatusCode(500, new { message = "An error occurred. Please try again later." });
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
             }
         }
 
@@ -37,7 +42,7 @@ namespace Delivery.WebAPI.Controllers
         {
             try
             {
-                var token = await _userService.LoginUserAsync(model);
+                var token = await _authService.LoginUserAsync(model);
                 return Ok(token);
             }
             catch (UnauthorizedAccessException)

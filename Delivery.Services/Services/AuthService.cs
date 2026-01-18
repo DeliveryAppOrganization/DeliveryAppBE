@@ -37,16 +37,24 @@ namespace Delivery.Services.Services
             return JwtService.WriteToken(token);
         }
 
-        public async Task<IdentityResult> RegisterUserAsync(RegistrationModel model)
+        public async Task<string> RegisterUserAsync(RegistrationModel model)
         {
-            var existingUser = await UserManager.FindByNameAsync(model.Email);
+            var existingUser = await UserManager.FindByEmailAsync(model.Email);
             if (existingUser != null)
-                return IdentityResult.Failed(new IdentityError { Description = "User already exists." });
+                throw new ArgumentException("User with this Email already exist");
 
             AppUser newUser = Mapper.Map<AppUser>(model);
 
-            var result = await UserManager.CreateAsync(newUser, model.Password);
-            return result;
+            await UserManager.CreateAsync(newUser, model.Password);
+            await UserManager.AddToRoleAsync(newUser, "User");
+
+            // Reuturning token after registration
+            var dbUser = await UserManager.FindByEmailAsync(model.Email);
+            if (dbUser == null)
+                throw new UnauthorizedAccessException("dbUser is null");
+
+            var token = JwtService.GenerateJwt(dbUser);
+            return JwtService.WriteToken(token);
         }
     }
 }

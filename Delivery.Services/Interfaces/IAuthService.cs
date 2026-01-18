@@ -5,7 +5,7 @@ namespace Delivery.Services.Interfaces
 {
     public interface IAuthService
     {
-        Task<IdentityResult> RegisterUserAsync(RegistrationModel model);
+        Task<string> RegisterUserAsync(RegistrationModel model);
         Task<string> LoginUserAsync(LoginModel model);
     }
 }
